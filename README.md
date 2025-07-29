@@ -9,7 +9,7 @@ historical sea-level observations and tidal and geophysical forecasts. This repo
 of HIDRA-D, including code for model training and evaluation using SLA data. Pre-trained HIDRA-D weights are released, derived from training 
 on data from eleven locations spanning the years 2000 to 2023. The period from June 1, 2019, to December 31, 2020, was withheld for evaluation 
 purposes. Dense predictions for the test period are provided, calculated as the ensemble mean of forecasts generated from 50 atmospheric ensemble 
-members. The geophysical training and testing datasets, along with SSH measurements from Koper, are publicly available at the 
+members. Besides pretrained weights and model outputs, the geophysical training and testing datasets, SLA measurements, and SSH measurements from Koper, Sobra, Stari Grad and Vela Luka, are publicly available at the 
 locations listed below.
 
 <p align="center">
@@ -26,8 +26,8 @@ pip3 install -r requirements.txt
 
 ### Evaluation
 
-To evaluate the predictions of HIDRA-D on SLA data from Jun 2019 – Dec 2020, download the dense predictions from [this link](https://doi.org/10.5281/zenodo.15790578), 
-download SLA data (see [README.md](data%2FREADME.md)), store them in the `data` folder and run
+To evaluate the predictions of HIDRA-D on SLA data from Jun 2019 – Dec 2020, download the dense predictions and SLA data from [this link](https://doi.org/10.5281/zenodo.15790578), 
+store them in the `data` folder and run
 
 ```
 cd src
@@ -42,13 +42,13 @@ cd src
 python3 test.py
 ```
 
-Note that only tide gauge data from Koper is included in the provided test dataset. However, because HIDRA-D works under tide gauge failures, 
-the test script still works. To evaluate using all tide gauges, you have to manually add them (see [README.md](data%2FREADME.md)). 
+Note that only tide gauge data from Koper, Sobra, Stari Grad and Vela Luka are included in the provided test dataset. However, because HIDRA-D works 
+under tide gauge failures, the test script still works. To evaluate using all tide gauges, you have to manually add them (see [README.md](data%2FREADME.md)). 
 
 ### Training
 
 Pretrained weights are available at [this link](https://doi.org/10.5281/zenodo.15790578). To retrain the model, download
-the training data and normalization parameters from [this link](https://doi.org/10.5281/zenodo.15790578), download SLA data (see [README.md](data%2FREADME.md)), store them in 
+the training data and normalization parameters and SLA data from the same location, store them in 
 the `data` folder and run
 
 ```
@@ -56,7 +56,7 @@ cd src
 python3 train.py
 ```
 
-Note that only tide gauge data from Koper is included in the provided train dataset. To train using all tide gauges, you have to manually add them
+Note that only tide gauge data from Koper, Sobra, Stari Grad and Vela Luka are included in the provided train dataset. To train using all tide gauges, you have to manually add them
 (see [README.md](data%2FREADME.md)).
 
 ### Structure of the Inputs
@@ -71,7 +71,7 @@ Inputs to the HIDRA-D model are geophysical, SSH and tidal data, each structured
 
 Mask is denoted with `NAN` values in the ocean variables. Unknown values in tide and SSH are also denoted with `NAN` values.
 
-The model outputs 72 dense maps representing hourly SSH forecast. 
+The model outputs 72 dense maps representing hourly SSH forecast, exact longitudes and latitudes of the dense map can be found in `test.pth` [here](https://doi.org/10.5281/zenodo.15790578).
 All inputs and outputs of HIDRA-D are standardized, the statistics are stored in `data/normalization_parameters.yaml`.
 
 ### Structure of the Data

@@ -1,9 +1,7 @@
 
-### SLA data
+### Structure of provided files
 
-During training and evaluation of HIDRA-D, SLA data is needed. The data is available through Copernicus Marine Service (CMEMS). For the evaluation,
-transform SLA data into the format below and store the data in the file `SLA data.pth`. See `SLA data sample.pth` from [here](https://doi.org/10.5281/zenodo.15790578) for an example.
-
+- `SLA data.pth`:
 ```
 [
     {
@@ -15,8 +13,6 @@ transform SLA data into the format below and store the data in the file `SLA dat
     ...
 ]
 ```
-
-### Structure of other files
 
 - `train.pth`:
 ```
@@ -80,4 +76,4 @@ To add new locations, you will need to change the following things:
 
 1. Change `tide_gauge_locaitons` in `train.py` and `test.py` to include the new location.
 2. Add data to `train.pth`: `ssh` and `tide` should be updated with new location data, as also `valid tgs`, `tide gauge order` and `tide gauge grid points`.
-3. Add data to `test.pth`: change `ssh` and `tide` for the new location.
+3. Add data to `test.pth`: add location to `sea level`.

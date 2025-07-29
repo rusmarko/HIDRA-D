@@ -16,7 +16,7 @@ class Config():
 
         self.data_path = '../data'
 
-        self.tide_gauge_locaitons = [
+        self.tide_gauge_locaitons = [  # order: as they appear in ssh and tide tensors
             'Koper',
             # 'Ancona',
             # 'Ortona',
@@ -25,9 +25,9 @@ class Config():
             # 'Vieste',
             # 'Neretva',
             # 'Venice',
-            # 'Sobra',
-            # 'Stari Grad',
-            # 'Vela Luka',
+            'Sobra',
+            'Stari Grad',
+            'Vela Luka',
         ]
 
         self.test_range = pd.to_datetime('2019-05-29'), pd.to_datetime('2021-01-04')
